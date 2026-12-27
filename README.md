@@ -249,7 +249,7 @@ DIVIDE(
 - `DIVIDE()` calculates the readmission proportion.
 
 The final measure was formatted as a percentage in Power BI.
-### Oxygen Yes Count
+###  Measure "Oxygen Yes Count"
 
 Counts the records where oxygen is required.
 
