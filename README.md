@@ -38,31 +38,75 @@ This ensured more consistent terminology within the dataset.
 ### 6. Formatting Visit Dates
 Changed the Visit Date column from General format to Date format.
 This standardized the presentation of dates and improved readability for further analysis.
-### 7. Extracting Month Names
-Created a new column named Month using the Visit Date column.
-Applied the following Excel formula to extract the full month name:
+
+###  7. Extracting Month Names
+
+**Description:**
+
+Created a new column named `Month` using the `Visit Date` column to extract the full month name from each patient's visit date.
+
+**Excel Formula:**
+
+```excel
 =TEXT(B2,"mmmm")
+```
 
-This formula converts date values into month names such as January, February, and March.
+**Explanation:**
 
-The new column supports monthly comparisons and the identification of seasonal patterns in patient visits.
+- `B2` refers to the cell containing the patient's visit date.
+- `TEXT()` converts the date into a formatted text value.
+- `"mmmm"` returns the full month name, such as January, February, or March.
+
+**Purpose:**
+
+This transformation enables:
+
+- Monthly comparisons of patient admissions.
+- Identification of seasonal patterns in hospital visits.
+- Analysis of healthcare trends across different months.
+
+---
 
 ### 8. Creating Age Categories
-Created a new column named Age Category to classify patients into different age groups.
-Used the following Excel formula:
+
+**Description:**
+
+Created a new column named `Age Category` to classify patients into five age groups based on their recorded age.
+
+**Excel Formula:**
+
+```excel
 =IFS(C2<18,"Children",C2<=29,"Young Adults",C2<=44,"Adults",C2<=59,"Middle-Aged Adults",TRUE,"Senior Citizens")
+```
 
-The age groups were categorized as follows:
+**Explanation:**
 
-Age Range	Age Category
-0–17	Children
-18–29	Young Adults
-30–44	Adults
-45–59	Middle-Aged Adults
-60+	Senior Citizens
+The `IFS()` function evaluates multiple conditions and assigns an age category based on the patient's age.
 
-This categorization helps analyze patient distribution and healthcare requirements across different age groups.
+**Age Group Classification:**
 
+| Age Range | Age Category |
+|:---:|:---|
+| 0–17 | Children |
+| 18–29 | Young Adults |
+| 30–44 | Adults |
+| 45–59 | Middle-Aged Adults |
+| 60+ | Senior Citizens |
+
+**Purpose:**
+
+This categorization supports:
+
+- Analysis of patient distribution across different age groups.
+- Comparison of disease severity among age categories.
+- Identification of age-related healthcare requirements.
+- Visualization of disease severity distribution by age group in Power BI.
+
+**Dashboard Application:**
+
+The `Age Category` column was used in a **100% Stacked Column Chart** to compare the percentage distribution of disease severity across different age groups.
+
+---
 ### 9. Handling Missing Oxygen Usage Values
 Identified missing values in the Oxygen Units Used column.
 Cross-checked these records against the Oxygen Required column to determine the appropriate treatment of missing values.
@@ -77,7 +121,7 @@ Oxygen Units Used is a numerical variable, and replacing missing values with tex
 
 Retaining genuinely missing values as blanks helps maintain data integrity and prevents inaccurate assumptions about oxygen consumption.
 # Power BI Dashboard Development
-## 1. Data Import and Integration
+### 1. Data Import and Integration
 After completing the initial data preprocessing in Microsoft Excel, the cleaned healthcare dataset was imported into Microsoft Power BI Desktop for further analysis and visualization.
 
 Steps Performed
@@ -88,7 +132,7 @@ Updated the source file path after relocating the original dataset.
 Verified that the required columns were available for analysis.
 Loaded the transformed dataset into Power BI for dashboard development.
 
-##2. Data Transformation Using Power Query
+### 2. Data Transformation Using Power Query
 
 Power Query was used to perform additional data cleaning and ensure consistency across categorical variables.
 
@@ -117,47 +161,69 @@ This ensured that the severity categories were represented consistently in the d
 
 ## 3. DAX Measures and KPI Development
 
-DAX (Data Analysis Expressions) measures were created to calculate important healthcare performance indicators.
+DAX (Data Analysis Expressions) measures were created in Power BI to calculate key healthcare performance indicators.
 
-Four primary KPIs were selected to provide an overview of patient demographics, hospital stays, and readmissions.
+###  KPI 1: Total Patients
 
-KPI 1: Total Patients
+**Description:** Calculates the total number of unique patients in the dataset.
 
-Calculates the number of unique patients in the dataset.
+**DAX Measure:**
 
+```dax
 Total Patients =
 DISTINCTCOUNT(Healthcare[Patient ID])
+```
 
-Dashboard Result: 4,998 Patients
+** Dashboard Result: 4,998 Patients**
 
-The DISTINCTCOUNT() function ensures that patients with multiple visits are counted only once.
+**Explanation:**
+The `DISTINCTCOUNT()` function ensures that patients with multiple visits are counted only once.
 
-KPI 2: Average Length of Stay
+---
 
-Calculates the average number of days patients stayed in the hospital.
+###  KPI 2: Average Length of Stay
 
+**Description:** Calculates the average number of days patients stayed in the hospital.
+
+**DAX Measure:**
+
+```dax
 Average Length of Stay =
 AVERAGE(Healthcare[Length of Stay])
+```
 
-Dashboard Result: 5 Days
+** Dashboard Result: 5 Days**
 
-This KPI provides an overview of hospitalization duration.
+**Explanation:**
+The `AVERAGE()` function calculates the average hospitalization duration across patient visit records.
 
-KPI 3: Average Patient Age
+---
 
-Calculates the average age recorded across patient visits.
+###  KPI 3: Average Patient Age
 
+**Description:** Calculates the average age recorded across patient visits.
+
+**DAX Measure:**
+
+```dax
 Average Patient Age =
 AVERAGE(Healthcare[Age])
+```
 
-Dashboard Result: 50 Years
+** Dashboard Result: 50 Years**
 
-This KPI provides an overview of the age distribution of hospital admissions.
+**Explanation:**
+The `AVERAGE()` function calculates the average age of patients based on the recorded visit data.
 
-KPI 4: Readmission Rate
+---
 
-Calculates the percentage of eligible admissions associated with a readmission within 30 days.
+###  KPI 4: Readmission Rate
 
+**Description:** Calculates the percentage of eligible admissions associated with readmission within 30 days.
+
+**DAX Measure:**
+
+```dax
 Readmission Rate =
 DIVIDE(
     CALCULATE(
@@ -170,25 +236,39 @@ DIVIDE(
     ),
     0
 )
+```
 
-Dashboard Result: 13.83%
+** Dashboard Result: 13.83%**
 
-Calculation Logic
-COUNTROWS() counts admission records.
-CALCULATE() applies filters to the calculation.
-"Yes" identifies admissions associated with readmission.
-IN {"Yes", "No"} includes records with known readmission outcomes.
-DIVIDE() calculates the proportion of readmissions among eligible admissions.
+**Explanation:**
 
-The measure was formatted as a percentage in Power BI.
+- `COUNTROWS()` counts admission records.
+- `CALCULATE()` applies the required filter conditions.
+- `"Yes"` identifies readmitted admissions.
+- `IN {"Yes", "No"}` excludes records with unknown readmission status.
+- `DIVIDE()` calculates the readmission proportion.
 
-Note: This calculation relies on the existing 30-day readmission indicator. It assumes that the indicator is accurate and that the included records have valid follow-up outcomes.
+The final measure was formatted as a percentage in Power BI.
 
-4. Dashboard Visualizations
+---
+
+###  KPI Summary
+
+| KPI | Dashboard Result |
+|:---|---:|
+|  Total Patients | **4,998** |
+| Average Length of Stay | **5 Days** |
+|  Average Patient Age | **50 Years** |
+|  Readmission Rate | **13.83%** |
+
+---
+
+These cards provide a quick overview of the most important healthcare metrics.
+# 4. Dashboard Visualizations
 
 An interactive healthcare analytics dashboard was developed using different Power BI visuals.
 
-4.1 KPI Cards
+## 4.1 KPI Cards
 
 Four Card visuals were created to display:
 
@@ -199,7 +279,7 @@ Readmission Rate
 
 These cards provide a quick overview of the most important healthcare metrics.
 
-4.2 Disease Severity Distribution by Age Category
+## 4.2 Disease Severity Distribution by Age Category
 
 Visual Used: 100% Stacked Column Chart
 
@@ -228,7 +308,7 @@ Key Analytical Objective:
 
 Identify differences in disease severity distribution across age groups.
 
-4.3 Disease Type vs Readmission Analysis
+## 4.3 Disease Type vs Readmission Analysis
 
 Visual Used: Horizontal Bar Chart
 
@@ -246,7 +326,7 @@ The visualization helps identify diseases associated with a higher number or pro
 
 Note: The current dashboard screenshot shows an axis ranging approximately from 0 to 400. The exact metric used in this visual should be verified before describing it as a readmission rate. If it represents a count, the chart should be titled accordingly.
 
-4.4 Oxygen Requirement by Department
+## 4.4 Oxygen Requirement by Department
 
 Visual Used: Pie Chart
 
@@ -264,7 +344,7 @@ The chart provides an overview of how oxygen-related records are distributed amo
 
 Note: A count of the Oxygen Required column may include both Yes and No values. To measure actual oxygen demand, the visual should be filtered to Oxygen Required = "Yes".
 
-5. Interactive Season Slicer
+# 5. Interactive Season Slicer
 
 A Season slicer was added to make the dashboard interactive.
 
@@ -293,7 +373,7 @@ Average patient age
 Readmission rate
 Disease severity
 Oxygen requirements
-6. Dashboard Design and Formatting
+# 6. Dashboard Design and Formatting
 
 The dashboard was designed with a consistent blue-themed layout.
 
@@ -331,7 +411,9 @@ Consistent spacing between visuals
 
 The layout was designed to provide a clear overview of healthcare metrics while allowing users to explore patterns interactively.
 
-7. Dashboard Preview
+# 7. Dashboard Preview
+
+
 
 The completed dashboard includes:
 
@@ -341,21 +423,7 @@ Disease-specific readmission analysis
 Department-wise oxygen requirement visualization
 Interactive seasonal filtering
 
-To display the dashboard screenshot in the GitHub README, save your screenshot in an images folder and use:
-
-images/healthcare_dashboard.png
-
-Suggested repository structure:
-
-Healthcare-Analytics/
-│
-├── README.md
-├── Healthcare_Dataset.xlsx
-├── Healthcare_Analytics_Dashboard.pbix
-│
-└── images/
-    └── healthcare_dashboard.png
-8. Key Dashboard Insights
+# 8. Key Dashboard Insights
 
 Based on the values visible in the dashboard:
 
@@ -386,7 +454,7 @@ Seasonal Analysis
 
 The interactive Season slicer enables users to explore how healthcare metrics vary across different seasons.
 
-9. Tools and Technologies Used
+# 9. Tools and Technologies Used
 Tool	Purpose
 Microsoft Excel	Initial data cleaning and preprocessing
 Power BI Desktop	Dashboard development
@@ -394,7 +462,8 @@ Power Query	Data transformation and standardization
 DAX	KPI calculations
 Power BI Slicers	Interactive data filtering
 GitHub	Project documentation and portfolio hosting
-10. Project Outcome
+
+# 10. Project Outcome
 
 This project demonstrates the process of transforming a healthcare dataset into an interactive analytical dashboard.
 
