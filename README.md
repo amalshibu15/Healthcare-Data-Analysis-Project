@@ -249,8 +249,17 @@ DIVIDE(
 - `DIVIDE()` calculates the readmission proportion.
 
 The final measure was formatted as a percentage in Power BI.
+### Oxygen Yes Count
 
----
+Counts the records where oxygen is required.
+
+```DAX
+Oxygen Yes Count =
+CALCULATE(
+    COUNTROWS('YourTable'),
+    'YourTable'[Oxygen Required] = "Yes"
+)
+```
 
 ###  KPI Summary
 
