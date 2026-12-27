@@ -343,7 +343,7 @@ Fields Used:
 
 Field	Column
 Legend	Department
-Values	Count of Oxygen Required
+Values Oxygen Count Yes
 
 Purpose:
 
@@ -351,7 +351,6 @@ To visualize the distribution of oxygen requirement records across hospital depa
 
 The chart provides an overview of how oxygen-related records are distributed among departments.
 
-Note: A count of the Oxygen Required column may include both Yes and No values. To measure actual oxygen demand, the visual should be filtered to Oxygen Required = "Yes".
 
 # 5. Interactive Season Slicer
 
