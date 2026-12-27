@@ -413,7 +413,7 @@ The layout was designed to provide a clear overview of healthcare metrics while 
 
 # 7. Dashboard Preview
 
-![Healthcare Analytics Dashboard](Images/Dashboard.png)
+![Healthcare Analytics Dashboard](Images/Dashboard Image.png)
 
 The completed dashboard includes:
 
